@@ -1,0 +1,60 @@
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1200" height="860">
+  <rect x="0" y="0" width="1200" height="860" fill="white"/>
+  <rect x="45.0" y="8" width="150" height="32" rx="6" ry="6" fill="#f2f2f2" stroke="#333"/>
+  <text x="120" y="30" fill="black" text-anchor="middle" style="font-family:Arial; font-size:13px">Client</text>
+  <line x1="120" y1="40" x2="120" y2="780" stroke="#555" stroke-dasharray="6,6"/>
+  <rect x="275.0" y="8" width="150" height="32" rx="6" ry="6" fill="#f2f2f2" stroke="#333"/>
+  <text x="350" y="30" fill="black" text-anchor="middle" style="font-family:Arial; font-size:13px">Monitor</text>
+  <line x1="350" y1="40" x2="350" y2="780" stroke="#555" stroke-dasharray="6,6"/>
+  <rect x="505.0" y="8" width="150" height="32" rx="6" ry="6" fill="#f2f2f2" stroke="#333"/>
+  <text x="580" y="30" fill="black" text-anchor="middle" style="font-family:Arial; font-size:13px">Primary(1)</text>
+  <line x1="580" y1="40" x2="580" y2="780" stroke="#555" stroke-dasharray="6,6"/>
+  <rect x="735.0" y="8" width="150" height="32" rx="6" ry="6" fill="#f2f2f2" stroke="#333"/>
+  <text x="810" y="30" fill="black" text-anchor="middle" style="font-family:Arial; font-size:13px">Backup(2)</text>
+  <line x1="810" y1="40" x2="810" y2="780" stroke="#555" stroke-dasharray="6,6"/>
+  <rect x="955.0" y="8" width="150" height="32" rx="6" ry="6" fill="#f2f2f2" stroke="#333"/>
+  <text x="1030" y="30" fill="black" text-anchor="middle" style="font-family:Arial; font-size:13px">HB(1)</text>
+  <line x1="1030" y1="40" x2="1030" y2="780" stroke="#555" stroke-dasharray="6,6"/>
+  <line x1="120" y1="90" x2="350" y2="90" stroke="#111" marker-end="url(#arrow)"/>
+  <text x="235.0" y="84" fill="black" text-anchor="middle" style="font-family:Arial; font-size:12px">getPrimary()</text>
+  <line x1="350" y1="114" x2="120" y2="114" stroke="#111" marker-end="url(#arrow)"/>
+  <text x="235.0" y="108" fill="black" text-anchor="middle" style="font-family:Arial; font-size:12px">PRIMARY {host,port}</text>
+  <line x1="120" y1="150" x2="580" y2="150" stroke="#111" marker-end="url(#arrow)"/>
+  <text x="350.0" y="144" fill="black" text-anchor="middle" style="font-family:Arial; font-size:12px">handleProcessRequest(..., msgProcessMsg)</text>
+  <line x1="580" y1="174" x2="120" y2="174" stroke="#111" marker-end="url(#arrow)"/>
+  <text x="350.0" y="168" fill="black" text-anchor="middle" style="font-family:Arial; font-size:12px">OK</text>
+  <rect x="80" y="240" width="1040" height="520" fill="none" stroke="#333" stroke-dasharray="8,6"/>
+  <rect x="80" y="220" width="90" height="20" fill="white" stroke="#333"/>
+  <text x="125" y="235" fill="black" text-anchor="middle" style="font-family:Arial; font-size:12px">alt</text>
+  <text x="150" y="260" fill="black" style="font-family:Arial; font-size:12px">[Primary alive]</text>
+  <line x1="80" y1="310" x2="1120" y2="310" stroke="#333" stroke-dasharray="4,4"/>
+  <text x="190" y="330" fill="black" style="font-family:Arial; font-size:12px">[Primary failed]</text>
+  <text x="1030" y="360" fill="black" text-anchor="middle" style="font-family:Arial; font-size:11px">HB stopped</text>
+  <rect x="100" y="384" width="1000" height="120" fill="none" stroke="#333" stroke-dasharray="8,6"/>
+  <rect x="100" y="364" width="90" height="20" fill="white" stroke="#333"/>
+  <text x="145" y="379" fill="black" text-anchor="middle" style="font-family:Arial; font-size:12px">loop [every heartbeatInterval]</text>
+  <text x="600.0" y="444" fill="black" text-anchor="middle" style="font-family:Arial; font-size:12px">checkTimeouts() → detectFailure(primaryId=1)</text>
+  <line x1="350" y1="524" x2="810" y2="524" stroke="#111" marker-end="url(#arrow)"/>
+  <text x="580.0" y="518" fill="black" text-anchor="middle" style="font-family:Arial; font-size:12px">promote()</text>
+  <text x="810" y="550" fill="black" text-anchor="middle" style="font-family:Arial; font-size:12px">onPromotedToPrimary()</text>
+  <line x1="120" y1="586" x2="580" y2="586" stroke="#111" marker-end="url(#arrow)"/>
+  <text x="350.0" y="580" fill="black" text-anchor="middle" style="font-family:Arial; font-size:12px">handleProcessRequest(...)</text>
+  <text x="350.0" y="580" fill="red" style="font-family:Arial; font-size:18px">✗ IOException</text>
+  <rect x="200" y="606" width="800" height="160" fill="none" stroke="#333" stroke-dasharray="8,6"/>
+  <rect x="200" y="586" width="90" height="20" fill="white" stroke="#333"/>
+  <text x="245" y="601" fill="black" text-anchor="middle" style="font-family:Arial; font-size:12px">loop [retry with backoff]</text>
+  <line x1="120" y1="652" x2="350" y2="652" stroke="#111" marker-end="url(#arrow)"/>
+  <text x="235.0" y="646" fill="black" text-anchor="middle" style="font-family:Arial; font-size:12px">getPrimary()</text>
+  <line x1="350" y1="676" x2="120" y2="676" stroke="#111" marker-end="url(#arrow)"/>
+  <text x="235.0" y="670" fill="black" text-anchor="middle" style="font-family:Arial; font-size:12px">PRIMARY {newHost,newPort}</text>
+  <line x1="120" y1="712" x2="810" y2="712" stroke="#111" marker-end="url(#arrow)"/>
+  <text x="465.0" y="706" fill="black" text-anchor="middle" style="font-family:Arial; font-size:12px">handleProcessRequest(..., msgProcessMsg)</text>
+  <line x1="810" y1="736" x2="120" y2="736" stroke="#111" marker-end="url(#arrow)"/>
+  <text x="465.0" y="730" fill="black" text-anchor="middle" style="font-family:Arial; font-size:12px">OK</text>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 z" fill="#111"/>
+    </marker>
+  </defs>
+</svg>

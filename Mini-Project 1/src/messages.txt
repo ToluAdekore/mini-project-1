@@ -1,0 +1,108 @@
+# Primary-Backup SRMS Wire Protocol Specification
+# COMP370 - Mini Project 1
+# ==================================================
+
+## MESSAGE FORMAT
+# All messages are plain text strings with colon-separated fields
+# Format: COMMAND:field1:field2:field3...
+
+## CLIENT → MONITOR MESSAGES
+# ==========================
+GET_PRIMARY                    - Request current primary server information
+GET_SERVERS                    - Request list of all registered servers
+GET_STATS                      - Request system statistics
+FORCE_PRIMARY:<server_id>      - Admin command to force promotion of specific server
+
+## MONITOR → CLIENT RESPONSES  
+# ===========================
+PRIMARY:<server_id>:<host>:<port>              - Current primary server details
+NO_PRIMARY                                     - No primary server available
+SERVERS:<server_list>                          - Semicolon-separated server list
+STATS:<statistics>                             - System statistics
+FORCE_PRIMARY_ACK:<server_id>                  - Confirmation of forced promotion
+ERROR:<error_message>                          - Error response
+
+## SERVER → MONITOR MESSAGES
+# ==========================
+REGISTER:<server_id>:<host>:<port>:<server_type>  - Server registration (PRIMARY/BACKUP)
+HEARTBEAT:<server_id>:<server_type>:<state_data>  - Periodic heartbeat with optional state
+PROMOTED:<server_id>                              - Notification of self-promotion
+STATE_UPDATE:<server_id>:<state_data>             - State update from primary
+
+## MONITOR → SERVER RESPONSES
+# ===========================
+REGISTERED:<primary_id>        - Registration acknowledgment
+HEARTBEAT_ACK                  - Heartbeat acknowledgment  
+PROMOTION_ACK:<state_version>  - Promotion acknowledgment
+STATE_ACK:<state_version>      - State update acknowledgment
+
+## CLIENT → SERVER MESSAGES
+# =========================
+PING                           - Basic connectivity test
+PROCESS:<job_data>             - Process a job request
+GET_STATE                      - Request current server state
+GET_STATS                      - Request server statistics
+
+## SERVER → CLIENT RESPONSES
+# ==========================
+PONG from <server_info>        - Response to PING request
+RESULT:<processing_result>     - Response to PROCESS request
+STATE:<state_data>             - Current server state
+STATS:<server_statistics>      - Server statistics
+ERROR:<error_message>          - Error response
+
+## INTER-SERVER MESSAGES (via Monitor)
+# ====================================
+PROMOTE:<state_version>:<state_data>  - Monitor command to promote backup to primary
+DEMOTE                               - Monitor command to demote primary to backup
+
+## SERVER STATE DATA FORMAT
+# =========================
+# key1=value1,key2=value2,key3=value3,...
+# Example: server_id=1,processed_jobs=5,last_job=job42,status=ACTIVE
+
+## SERVER LIST FORMAT
+# ===================
+# server1_id:host:port:type:status;server2_id:host:port:type:status;...
+# Example: 1:127.0.0.1:9001:PRIMARY:ALIVE;2:127.0.0.1:9002:BACKUP:ALIVE
+
+## SYSTEM STATISTICS FORMAT
+# =========================
+# key1=value1:key2=value2:key3=value3:...
+# Example: servers=3:primary=1:state_version=5:alive_servers=3
+
+## ERROR CODES
+# ============
+# ERROR:Unknown command
+# ERROR:Server not found
+# ERROR:Not primary server
+# ERROR:Backup server - not handling requests
+# ERROR:Unknown request
+
+## HEARTBEAT SPECIFICATION
+# ========================
+# Interval: 3000ms (3 seconds)
+# Timeout: 10000ms (10 seconds) 
+# Check Interval: 2000ms (2 seconds)
+
+## FAILOVER BEHAVIOR
+# ==================
+# 1. Monitor detects primary heartbeat timeout (10s)
+# 2. Monitor promotes backup with lowest ID
+# 3. New primary notifies monitor of promotion
+# 4. Client automatically retries with new primary
+
+## STATE REPLICATION
+# ==================
+# 1. Primary server maintains state in StateManager
+# 2. State updates sent to monitor via STATE_UPDATE
+# 3. State version incremented on each update
+# 4. Backup servers receive state during promotion
+
+## PORTS USED
+# ===========
+# Monitor: 9100
+# Primary Server: 9001
+# Backup Server 1: 9002  
+# Backup Server 2: 9003
+# Command Ports: +1000 (10001, 10002, 10003)
